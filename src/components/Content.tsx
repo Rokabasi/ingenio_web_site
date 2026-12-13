@@ -83,6 +83,47 @@ export function DomainCard({
   );
 }
 
+/**
+ * Valeurs : liste éditoriale numérotée (filets, pas de cartes) pour se
+ * distinguer visuellement des grilles de domaines.
+ */
+export function ValuesList({
+  items,
+  className = "sm:grid-cols-2",
+  titleAs: Title = "h3",
+}: {
+  items: readonly { title: string; text: string }[];
+  className?: string;
+  /** Niveau de titre selon la hiérarchie de la page hôte. */
+  titleAs?: "h3" | "h4";
+}) {
+  return (
+    <ol className={`grid gap-x-10 border-t border-navy/15 ${className}`}>
+      {items.map((value, index) => (
+        <li
+          key={value.title}
+          className="grid grid-cols-[2.25rem_minmax(0,1fr)] gap-x-4 border-b border-navy/15 py-5 sm:py-6"
+        >
+          <span
+            className="font-display pt-1.5 text-sm font-bold tabular-nums text-crimson"
+            aria-hidden
+          >
+            {String(index + 1).padStart(2, "0")}
+          </span>
+          <div className="min-w-0">
+            <Title className="font-display text-lg font-semibold text-ink sm:text-xl">
+              {value.title}
+            </Title>
+            <p className="mt-1 text-[0.95rem] leading-relaxed text-stone">
+              {value.text}
+            </p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
 /** Carte de fin de grille (fond navy) : complète la grille et oriente vers l’expertise. */
 export function DomainCtaCard({
   href = "/expertise",

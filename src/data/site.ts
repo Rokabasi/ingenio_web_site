@@ -206,10 +206,6 @@ export const mainNav: NavItem[] = [
       { label: "Inscription", href: "/academia/inscription" },
       { label: "Espace apprenant", href: "/academia/espace-apprenant" },
       { label: "Certificats", href: "/academia/certificats" },
-      {
-        label: "Vérification par QR Code",
-        href: "/academia/verification",
-      },
     ],
   },
   { label: "Nos projets", href: "/projets" },

@@ -1,7 +1,12 @@
 import Image from "next/image";
 import Link from "next/link";
 import { CtaBand } from "@/components/CtaBand";
-import { DomainCard, DomainCtaCard, DomainGrid } from "@/components/Content";
+import {
+  DomainCard,
+  DomainCtaCard,
+  DomainGrid,
+  ValuesList,
+} from "@/components/Content";
 import { MediaFrame } from "@/components/Media";
 import { domains } from "@/data/domains";
 import {
@@ -50,7 +55,7 @@ export default function HomePage() {
             <p className="eyebrow eyebrow--light">
               République Démocratique du Congo · Depuis {site.founded}
             </p>
-            <h1 className="banner-title font-display mt-5 text-[clamp(2.25rem,1.4rem+4.2vw,4.5rem)] font-extrabold leading-[1.02] tracking-tight text-white">
+            <h1 className="banner-title font-display mt-5 text-[clamp(2.25rem,1.4rem+4.2vw,4.5rem)] font-extrabold leading-[1.08] tracking-tight text-white">
               INGENIO
               <span className="mt-2 block text-[clamp(0.95rem,0.7rem+1.4vw,2.1rem)] font-semibold uppercase leading-tight tracking-[0.16em] text-white/90">
                 Consulting SARL
@@ -200,71 +205,51 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="bg-sand/60">
-        <div className="section-shell section-pad">
-          <p className="eyebrow">Culture d’entreprise</p>
-          <h2 className="section-title">Nos valeurs</h2>
-          <div className="mt-8 grid gap-4 sm:mt-10 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
-            {values.map((value, index) => (
-              <div key={value.title} className="card p-6 sm:p-7">
-                <span className="font-display text-sm font-bold tabular-nums text-crimson">
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-                <h3 className="card-title mt-2">{value.title}</h3>
-                <p className="mt-2.5 text-sm leading-relaxed text-stone">
-                  {value.text}
-                </p>
-              </div>
-            ))}
+      <section className="border-t border-(--line) bg-sand/60">
+        <div className="section-shell section-pad grid gap-8 lg:grid-cols-[0.75fr_1.25fr] lg:gap-16">
+          <div className="lg:sticky lg:top-28 lg:self-start">
+            <p className="eyebrow">Culture d’entreprise</p>
+            <h2 className="section-title">Nos valeurs</h2>
+            <p className="lead mt-4 max-w-md">
+              Sept principes guident chacune de nos interventions, du bureau
+              d’études jusqu’au terrain.
+            </p>
+            <span className="accent-bar mt-6" aria-hidden />
           </div>
+          <ValuesList items={values} className="sm:grid-cols-2 lg:grid-cols-1" />
         </div>
       </section>
 
       <section className="section-shell section-pad">
-        <div className="grid items-center gap-8 lg:grid-cols-[1.2fr_0.8fr] lg:gap-14">
-          <div>
+        <div className="grid items-center gap-8 lg:grid-cols-2 lg:gap-16">
+          <div className="min-w-0 lg:order-2">
             <p className="eyebrow">Ingenio Academia</p>
             <h2 className="section-title">
               Former pour renforcer les compétences
             </h2>
             <p className="lead mt-5 max-w-2xl">
-              Formations professionnelles, stages, certification et vérification
-              numérique des attestations : le pôle Academia développe les
-              compétences techniques et professionnelles.
+              Formations professionnelles, stages encadrés et certificats
+              délivrés à l’issue des parcours : le pôle Academia transmet aux
+              étudiants, professionnels et organisations des compétences
+              directement utiles sur le terrain.
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
               <Link href="/academia" className="btn btn-primary">
                 Découvrir Academia
               </Link>
-              <Link href="/academia/verification" className="btn btn-outline">
-                Vérifier un certificat
+              <Link href="/academia/inscription" className="btn btn-outline">
+                S’inscrire à une formation
               </Link>
             </div>
           </div>
-          <Link
-            href="/academia/verification"
-            className="group relative overflow-hidden rounded-(--radius) bg-navy-deep p-7 text-sand shadow-(--shadow-lg) sm:p-9"
-          >
-            <div className="absolute inset-0 opacity-50 hero-mesh" aria-hidden />
-            <div className="relative">
-              <span
-                className="inline-flex h-14 w-14 items-center justify-center rounded-(--radius) border border-white/20 bg-white/10 font-display text-xl font-bold text-crimson-soft"
-                aria-hidden
-              >
-                QR
-              </span>
-              <p className="font-display mt-5 text-lg font-semibold text-white">
-                Vérification numérique
-              </p>
-              <p className="mt-2 text-sm leading-relaxed text-white/75">
-                Authentifiez les certificats et attestations délivrés par
-                Ingenio Academia via un système de vérification numérique.
-              </p>
-              <span className="link-arrow link-arrow--light mt-4">
-                Vérifier
-              </span>
-            </div>
-          </Link>
+          <MediaFrame
+            src="/images/academia-cours.jpeg"
+            alt="Séance de formation Ingenio Academia en salle"
+            className="aspect-[4/3] lg:order-1"
+            imageClassName="object-[center_60%]"
+            sizes="(max-width: 1024px) 100vw, 600px"
+            accent
+          />
         </div>
       </section>
 

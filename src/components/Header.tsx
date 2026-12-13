@@ -41,7 +41,10 @@ export function Header() {
     if (!el) return;
 
     const update = () => {
-      setBarHeight(Math.ceil(el.getBoundingClientRect().height));
+      const height = Math.ceil(el.getBoundingClientRect().height);
+      setBarHeight(height);
+      // Exposé en CSS pour les éléments collants sous le header (onglets…)
+      document.documentElement.style.setProperty("--header-h", `${height}px`);
     };
 
     update();

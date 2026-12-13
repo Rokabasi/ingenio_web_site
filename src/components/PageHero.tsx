@@ -45,7 +45,7 @@ export function PageHero({
                     ) : (
                       <span
                         aria-current={isLast ? "page" : undefined}
-                        className="max-w-[16rem] truncate text-white/90 sm:max-w-none"
+                        className="max-w-[16rem] truncate py-0.5 leading-normal text-white/90 sm:max-w-none"
                       >
                         {crumb.label}
                       </span>
@@ -57,7 +57,7 @@ export function PageHero({
           </nav>
         ) : null}
         {eyebrow ? <p className="eyebrow eyebrow--light">{eyebrow}</p> : null}
-        <h1 className="banner-title font-display mt-3 max-w-4xl text-[clamp(1.7rem,1.2rem+2.6vw,3.4rem)] font-bold leading-[1.1] text-white sm:mt-4">
+        <h1 className="banner-title font-display mt-3 max-w-4xl text-[clamp(1.7rem,1.2rem+2.6vw,3.4rem)] font-bold leading-[1.18] text-white sm:mt-4">
           {title}
         </h1>
         {description ? (

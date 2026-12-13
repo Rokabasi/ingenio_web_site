@@ -17,9 +17,9 @@ const resources = [
     text: "Formations, stages et certification.",
   },
   {
-    title: "Vérification de certificat",
-    href: "/academia/verification",
-    text: "Authentifier un document délivré par Academia.",
+    title: "Inscription Academia",
+    href: "/academia/inscription",
+    text: "S’inscrire à une formation ou à un programme de perfectionnement.",
   },
   {
     title: "Demander un devis",

@@ -6,6 +6,7 @@ import {
   DomainCard,
   DomainCtaCard,
   DomainGrid,
+  ValuesList,
 } from "@/components/Content";
 import { MediaBand, MediaFrame } from "@/components/Media";
 import { PageHero } from "@/components/PageHero";
@@ -134,17 +135,8 @@ export default function EntreprisePage() {
             <h3 className="font-display text-2xl font-bold text-ink">
               Nos valeurs
             </h3>
-            <div className="mt-6 grid gap-4 sm:mt-8 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
-              {values.map((value) => (
-                <div key={value.title} className="card border-t-2 border-t-crimson p-6">
-                  <h4 className="card-title">
-                    {value.title}
-                  </h4>
-                  <p className="mt-3 text-sm leading-relaxed text-stone">
-                    {value.text}
-                  </p>
-                </div>
-              ))}
+            <div className="mt-6 sm:mt-8">
+              <ValuesList items={values} titleAs="h4" />
             </div>
           </div>
         </div>

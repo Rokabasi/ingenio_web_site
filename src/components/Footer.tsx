@@ -28,7 +28,7 @@ const footerLinks = [
     links: [
       { label: "Demander un devis", href: "/contact/devis" },
       { label: "Candidature", href: "/contact/candidature" },
-      { label: "Vérifier un certificat", href: "/academia/verification" },
+      { label: "S’inscrire à une formation", href: "/academia/inscription" },
     ],
   },
 ];

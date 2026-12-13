@@ -10,7 +10,7 @@ export default function Page() {
       description="Attestations et certificats délivrés à l’issue des formations."
       paragraphs={[
         "Ingenio Academia délivre des attestations et certificats à l’issue des formations et programmes validés.",
-        "Chaque document pourra être authentifié via le système de vérification numérique par code QR.",
+        "Ces documents attestent des compétences acquises et valorisent le parcours professionnel des participants auprès des employeurs et des institutions.",
       ]}
     />
   );

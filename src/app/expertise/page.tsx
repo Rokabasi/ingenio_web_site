@@ -3,6 +3,7 @@ import Link from "next/link";
 import { CtaBand } from "@/components/CtaBand";
 import { MediaFrame } from "@/components/Media";
 import { PageHero } from "@/components/PageHero";
+import { SectionTabs } from "@/components/SectionTabs";
 import { domains } from "@/data/domains";
 import { site } from "@/data/site";
 
@@ -56,10 +57,14 @@ function getDomainPreview(domain: (typeof domains)[number]) {
   const shortIntro =
     intro.length > 180 ? `${intro.slice(0, 177).trimEnd()}…` : intro;
 
-  const items =
+  // Prestations cliquables quand une page existe, sinon points forts.
+  const items: { label: string; href?: string }[] =
     domain.services.length > 0
-      ? domain.services.map((s) => s.title)
-      : domain.highlights;
+      ? domain.services.map((s) => ({
+          label: s.title,
+          href: `/domaines/${domain.slug}/${s.slug}`,
+        }))
+      : domain.highlights.map((label) => ({ label }));
 
   return {
     intro: shortIntro,
@@ -147,9 +152,7 @@ function DomainContent({
         </p>
       </div>
 
-      <h3 className="section-title mt-2 sm:mt-3">
-        {domain.shortTitle}
-      </h3>
+      <h2 className="section-title mt-2 sm:mt-3">{domain.shortTitle}</h2>
 
       <div
         className="mt-4 h-0.5 w-14 origin-left bg-crimson sm:mt-5 sm:w-16"
@@ -164,28 +167,51 @@ function DomainContent({
       </p>
 
       <div className="mt-7 sm:mt-8">
-        <p className="text-[0.65rem] font-semibold uppercase tracking-[0.16em] text-crimson sm:text-xs">
+        <p className="text-xs font-bold uppercase tracking-[0.16em] text-crimson">
           Prestations clés
         </p>
-        <ul className="mt-4 grid gap-2 sm:grid-cols-2 sm:gap-2.5">
+        <ul className="mt-3 grid gap-x-6 border-t border-navy/15 sm:grid-cols-2">
           {preview.items.map((item) => (
-            <li
-              key={item}
-              className="flex items-start gap-2.5 rounded-(--radius) border border-(--line) bg-white/80 px-3.5 py-2.5 text-sm leading-snug text-ink"
-            >
-              <span
-                className="mt-1.5 h-1.5 w-1.5 shrink-0 bg-green"
-                aria-hidden
-              />
-              <span>{item}</span>
+            <li key={item.label} className="border-b border-navy/15">
+              {item.href ? (
+                <Link
+                  href={item.href}
+                  className="group flex min-h-11 items-center justify-between gap-3 py-2.5 text-sm font-medium leading-snug text-ink transition-colors hover:text-crimson"
+                >
+                  <span>{item.label}</span>
+                  <span
+                    className="text-navy/30 transition-all group-hover:translate-x-0.5 group-hover:text-crimson"
+                    aria-hidden
+                  >
+                    →
+                  </span>
+                </Link>
+              ) : (
+                <span className="flex min-h-11 items-center gap-2.5 py-2.5 text-sm font-medium leading-snug text-ink">
+                  <span
+                    className="h-1.5 w-1.5 shrink-0 rounded-full bg-green"
+                    aria-hidden
+                  />
+                  {item.label}
+                </span>
+              )}
             </li>
           ))}
         </ul>
         {preview.moreCount > 0 ? (
-          <p className="mt-3 text-xs font-medium text-stone sm:text-sm">
-            +{preview.moreCount} autres prestations sur demande
+          <p className="mt-3 text-sm text-stone">
+            + {preview.moreCount} autres prestations
           </p>
         ) : null}
+      </div>
+
+      <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-6">
+        <Link href={`/domaines/${domain.slug}`} className="btn btn-primary">
+          Explorer le domaine
+        </Link>
+        <Link href="/contact/devis" className="link-arrow">
+          Demander un devis
+        </Link>
       </div>
     </div>
   );
@@ -197,47 +223,23 @@ export default function ExpertisePage() {
       <PageHero
         eyebrow="Expertise"
         title="Expertise et domaines"
-        description="Une vue d’ensemble claire de nos métiers, prestations et typologies de projets."
+        description="Cinq domaines complémentaires. Choisissez un métier pour accéder directement à ses prestations et à nos réalisations."
         crumbs={[
           { label: "Accueil", href: "/" },
           { label: "Expertise et domaines" },
         ]}
       />
 
-      <section className="relative overflow-hidden border-b border-(--line) bg-gradient-to-b from-white/80 to-mist">
-        <div
-          className="pointer-events-none absolute -right-24 top-0 h-64 w-64 rounded-full bg-navy/[0.04] blur-3xl"
-          aria-hidden
-        />
-        <div className="section-shell section-pad relative">
-          <p className="eyebrow">Nos domaines</p>
-          <h2 className="section-title max-w-2xl">
-            Une offre structurée par métier
-          </h2>
-          <p className="lead mt-4 max-w-2xl">
-            Cinq domaines complémentaires pour identifier rapidement l’expertise
-            adaptée à votre projet.
-          </p>
-
-          <nav
-            aria-label="Aller à un domaine"
-            className="-mx-4 mt-8 flex gap-2 overflow-x-auto border-t border-(--line) px-4 pb-1 pt-6 [scrollbar-width:none] sm:mx-0 sm:mt-10 sm:flex-wrap sm:overflow-visible sm:px-0"
-          >
-            {visibleDomains.map((domain, index) => (
-              <a
-                key={domain.slug}
-                href={`#${domain.slug}`}
-                className="group inline-flex min-h-11 shrink-0 items-center gap-2 rounded-full border border-(--line) bg-white px-4 py-2 text-sm text-ink shadow-(--shadow-sm) transition-colors hover:border-navy/40 hover:text-navy"
-              >
-                <span className="font-display text-xs font-bold tabular-nums text-navy/30 group-hover:text-crimson">
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-                <span className="font-medium">{domain.shortTitle}</span>
-              </a>
-            ))}
-          </nav>
-        </div>
-      </section>
+      <SectionTabs
+        label="Domaines d’expertise"
+        items={[
+          ...visibleDomains.map((domain) => ({
+            id: domain.slug,
+            label: domain.shortTitle,
+          })),
+          { id: "realisations", label: "Réalisations" },
+        ]}
+      />
 
       {visibleDomains.map((domain, index) => {
         const imageLeft = index % 2 === 0;
@@ -251,7 +253,7 @@ export default function ExpertisePage() {
           <article
             key={domain.slug}
             id={domain.slug}
-            className={`scroll-mt-28 ${
+            className={`scroll-mt-[calc(var(--header-h,4.5rem)+3.5rem)] ${
               imageLeft
                 ? "bg-white/70"
                 : "bg-gradient-to-br from-sand/70 via-mist to-sand/40"
@@ -280,7 +282,10 @@ export default function ExpertisePage() {
         );
       })}
 
-      <section className="border-y border-(--line) bg-navy text-white">
+      <section
+        id="realisations"
+        className="scroll-mt-[calc(var(--header-h,4.5rem)+3.5rem)] border-y border-(--line) bg-navy text-white"
+      >
         <div className="section-shell section-pad">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <div>

@@ -6,7 +6,16 @@ import { PageHero } from "@/components/PageHero";
 
 export const metadata: Metadata = {
   title: "Ingenio Academia",
+  description:
+    "Formations professionnelles, stages encadrés et certificats : le pôle formation d’Ingenio Consulting.",
 };
+
+const audiences = [
+  "Étudiants",
+  "Professionnels",
+  "Entreprises",
+  "Institutions",
+];
 
 const topics = [
   "Environnement",
@@ -21,39 +30,47 @@ const topics = [
   "Intelligence artificielle appliquée",
 ];
 
-const sections = [
+/** Photos réelles des activités Academia, cadrées sur les personnes. */
+const programmes = [
   {
-    id: "formations",
     eyebrow: "Formations",
     title: "Des parcours professionnels concrets",
-    text: "Formations professionnelles, ateliers pratiques, séminaires, conférences et webinaires pour renforcer les compétences techniques et managériales.",
+    text: "Formations, ateliers pratiques, séminaires et webinaires pour renforcer les compétences techniques et managériales.",
     href: "/academia/formations",
     cta: "Voir les formations",
-    image: "/images/formation.jpeg",
-    alt: "Formations Ingenio Academia",
-    imageClassName: "object-[center_60%]",
+    image: "/images/academia-cours.jpeg",
+    alt: "Participants en séance de formation Ingenio Academia",
+    position: "object-[center_62%]",
   },
   {
-    id: "stages",
     eyebrow: "Stages",
     title: "Apprendre au contact des projets",
-    text: "Accueil et encadrement des stagiaires académiques et professionnels, avec une mise en pratique directement utile au monde du travail.",
+    text: "Accueil et encadrement de stagiaires académiques et professionnels, avec une mise en pratique directement sur le terrain.",
     href: "/academia/stages",
     cta: "Découvrir les stages",
     image: "/images/stage.jpeg",
-    alt: "Stages Ingenio Academia",
-    imageClassName: "object-[center_55%]",
+    alt: "Stagiaires en visite de chantier",
+    position: "object-[center_60%]",
   },
   {
-    id: "formateurs",
     eyebrow: "Formateurs",
     title: "Une pédagogie portée par l’expertise",
-    text: "Des formateurs issus de l’ingénierie, de l’environnement, du HSE, de la géomatique et de l’énergie, pour transmettre des compétences actionnables.",
+    text: "Des ingénieurs et consultants en activité qui transmettent leur pratique du BTP, de l’environnement, du HSE, du SIG et de l’énergie.",
     href: "/academia/formateurs",
     cta: "Rencontrer les formateurs",
     image: "/images/formateur.jpeg",
-    alt: "Formateurs Ingenio Academia",
-    imageClassName: "object-center",
+    alt: "Équipe de formateurs Ingenio Academia",
+    position: "object-[center_35%]",
+  },
+  {
+    eyebrow: "Certificats",
+    title: "Des compétences reconnues",
+    text: "À l’issue de chaque parcours validé, les participants reçoivent une attestation ou un certificat Ingenio Academia.",
+    href: "/academia/certificats",
+    cta: "En savoir plus",
+    image: "/images/academia-certificats.jpeg",
+    alt: "Lauréats présentant leurs certificats Ingenio Academia",
+    position: "object-[center_45%]",
   },
 ];
 
@@ -70,107 +87,136 @@ export default function AcademiaPage() {
         ]}
       />
 
+      {/* Intro : promesse + publics, photo de promotion */}
       <section className="section-shell section-pad">
-        <p className="eyebrow">Domaines de formation</p>
-        <p className="lead mt-4 max-w-3xl">
-          Ingenio Academia propose des formations, stages et programmes de
-          perfectionnement destinés aux étudiants, professionnels, entreprises
-          et institutions — avec un portail apprenant et une vérification
-          numérique des certificats.
-        </p>
-        <ul className="mt-8 grid grid-cols-1 gap-2.5 min-[420px]:grid-cols-2 sm:mt-10 sm:gap-3 lg:grid-cols-5">
-          {topics.map((topic) => (
-            <li
-              key={topic}
-              className="flex items-center rounded-(--radius) border border-(--line) border-l-[3px] border-l-green bg-white px-3.5 py-3 text-sm font-medium leading-snug text-ink shadow-(--shadow-sm)"
-            >
-              {topic}
-            </li>
-          ))}
-        </ul>
+        <div className="grid items-center gap-8 lg:grid-cols-[1fr_1.1fr] lg:gap-16">
+          <div className="min-w-0">
+            <p className="eyebrow">Notre approche</p>
+            <h2 className="section-title">
+              Des compétences utiles, dès le premier jour sur le terrain
+            </h2>
+            <p className="lead mt-5">
+              Ingenio Academia propose des formations, des stages et des
+              programmes de perfectionnement conçus par des praticiens, pour
+              des besoins réels de projets.
+            </p>
+            <p className="mt-6 text-xs font-bold uppercase tracking-[0.14em] text-stone">
+              Pour qui ?
+            </p>
+            <ul className="mt-3 flex flex-wrap gap-2">
+              {audiences.map((audience) => (
+                <li
+                  key={audience}
+                  className="rounded-full border border-(--line) bg-white px-4 py-2 text-sm font-medium text-ink"
+                >
+                  {audience}
+                </li>
+              ))}
+            </ul>
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+              <Link href="/academia/inscription" className="btn btn-primary">
+                S’inscrire
+              </Link>
+              <Link href="/academia/calendrier" className="btn btn-outline">
+                Voir le calendrier
+              </Link>
+            </div>
+          </div>
+          <MediaFrame
+            src="/images/academia-promotion.jpeg"
+            alt="Promotion de participants Ingenio Academia"
+            className="aspect-[3/2]"
+            imageClassName="object-[center_55%]"
+            sizes="(max-width: 1024px) 100vw, 640px"
+            priority
+            accent
+          />
+        </div>
       </section>
 
-      {sections.map((block, index) => {
-        const imageLeft = index % 2 === 0;
-
-        return (
-          <section
-            key={block.id}
-            id={block.id}
-            className={`scroll-mt-24 border-t border-(--line) ${
-              imageLeft ? "bg-white/55" : "bg-sand/45"
-            }`}
-          >
-            <div className="section-shell section-pad grid items-center gap-8 lg:grid-cols-2 lg:gap-14">
-              <div
-                className={`relative min-w-0 ${imageLeft ? "lg:order-1" : "lg:order-2"}`}
+      {/* Programmes : 4 cartes homogènes (même ratio photo, même structure) */}
+      <section className="border-y border-(--line) bg-white/60">
+        <div className="section-shell section-pad">
+          <div className="max-w-2xl">
+            <p className="eyebrow">Nos programmes</p>
+            <h2 className="section-title">Former, accompagner, certifier</h2>
+          </div>
+          <div className="mt-8 grid gap-5 sm:mt-10 sm:grid-cols-2 lg:gap-6 xl:grid-cols-4">
+            {programmes.map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                className="card card-hover group flex flex-col overflow-hidden"
               >
                 <MediaFrame
-                  src={block.image}
-                  alt={block.alt}
-                  imageClassName={block.imageClassName}
-                  className="aspect-[4/3]"
-                  sizes="(max-width: 1024px) 100vw, 600px"
-                  accent
+                  src={item.image}
+                  alt={item.alt}
+                  className="aspect-[4/3] rounded-none shadow-none"
+                  imageClassName={item.position}
+                  sizes="(max-width: 640px) 100vw, (max-width: 1280px) 50vw, 300px"
+                  zoom
                 />
-              </div>
-
-              <div className={`min-w-0 ${imageLeft ? "lg:order-2" : "lg:order-1"}`}>
-                <p className="eyebrow">{block.eyebrow}</p>
-                <h2 className="section-title">
-                  {block.title}
-                </h2>
-                <p className="lead mt-4 max-w-xl sm:mt-5">
-                  {block.text}
-                </p>
-                <Link
-                  href={block.href}
-                  className="btn btn-primary mt-7 sm:mt-8"
-                >
-                  {block.cta}
-                </Link>
-              </div>
-            </div>
-          </section>
-        );
-      })}
-
-      <section
-        id="certificats"
-        className="scroll-mt-24 border-t border-(--line) bg-white/55"
-      >
-        <div className="section-shell section-pad grid items-center gap-8 lg:grid-cols-2 lg:gap-14">
-          <div className="relative min-w-0 lg:order-1">
-            <MediaFrame
-              src="/images/certificat.jpeg"
-              alt="Certificats Ingenio Academia"
-              imageClassName="object-[center_38%]"
-              className="aspect-[4/3]"
-              sizes="(max-width: 1024px) 100vw, 600px"
-              accent
-            />
+                <div className="flex flex-1 flex-col p-5 sm:p-6">
+                  <p className="eyebrow eyebrow--plain">{item.eyebrow}</p>
+                  <h3 className="card-title mt-2">{item.title}</h3>
+                  <p className="mt-2.5 flex-1 text-sm leading-relaxed text-stone">
+                    {item.text}
+                  </p>
+                  <span className="mt-5 inline-flex items-center gap-2 border-t border-(--line) pt-4 text-xs font-bold uppercase tracking-[0.14em] text-navy transition-colors group-hover:text-crimson">
+                    {item.cta}
+                    <span
+                      className="transition-transform duration-300 group-hover:translate-x-1"
+                      aria-hidden
+                    >
+                      →
+                    </span>
+                  </span>
+                </div>
+              </Link>
+            ))}
           </div>
-          <div className="min-w-0 lg:order-2">
-            <p className="eyebrow">Certificats</p>
-            <h2 className="section-title">
-              Attestations et certificats délivrés
-            </h2>
-            <p className="lead mt-4 max-w-xl sm:mt-5">
-              À l’issue des formations et programmes validés, Ingenio Academia
-              délivre des attestations et certificats authentifiables.
+        </div>
+      </section>
+
+      {/* Thématiques */}
+      <section className="section-shell section-pad">
+        <div className="grid items-center gap-8 lg:grid-cols-[1.1fr_1fr] lg:gap-16">
+          <div className="min-w-0">
+            <p className="eyebrow">Thématiques</p>
+            <h2 className="section-title">Dix domaines de formation</h2>
+            <p className="lead mt-4">
+              Des contenus alignés sur les métiers d’Ingenio Consulting, du
+              chantier aux outils numériques.
             </p>
-            <Link
-              href="/academia/certificats"
-              className="btn btn-primary mt-7 sm:mt-8"
-            >
-              En savoir plus
-            </Link>
+            <ul className="mt-7 grid gap-x-8 border-t border-navy/15 sm:grid-cols-2">
+              {topics.map((topic) => (
+                <li
+                  key={topic}
+                  className="flex items-center gap-3 border-b border-navy/15 py-3 text-[0.95rem] font-medium text-ink"
+                >
+                  <span
+                    className="h-1.5 w-1.5 shrink-0 rounded-full bg-green"
+                    aria-hidden
+                  />
+                  {topic}
+                </li>
+              ))}
+            </ul>
           </div>
+          <MediaFrame
+            src="/images/academia-labo.jpeg"
+            alt="Formation pratique sur poste informatique"
+            className="aspect-[4/3]"
+            imageClassName="object-[center_40%]"
+            sizes="(max-width: 1024px) 100vw, 560px"
+            accent
+          />
         </div>
       </section>
 
       <CtaBand
         title="Rejoindre une formation"
+        text="Inscrivez-vous à une prochaine session ou contactez-nous pour un programme sur mesure pour votre organisation."
         primaryHref="/academia/inscription"
         primaryLabel="S’inscrire"
         secondaryHref="/academia/calendrier"

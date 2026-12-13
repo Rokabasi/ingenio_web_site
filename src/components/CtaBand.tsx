@@ -26,7 +26,7 @@ export function CtaBand({
       <div className="section-shell relative flex flex-col gap-7 py-12 sm:py-16 lg:flex-row lg:items-center lg:justify-between lg:gap-12 lg:py-20">
         <div className="min-w-0 max-w-2xl">
           <span className="accent-bar" aria-hidden />
-          <h2 className="font-display mt-5 text-[clamp(1.4rem,1.05rem+1.6vw,2.5rem)] font-bold leading-[1.15] text-white">
+          <h2 className="font-display mt-5 text-[clamp(1.4rem,1.05rem+1.6vw,2.5rem)] font-bold leading-[1.22] text-white">
             {title}
           </h2>
           <p className="mt-3 text-[0.95rem] leading-relaxed text-white/75 sm:mt-4 sm:text-base">
