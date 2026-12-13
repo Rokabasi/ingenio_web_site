@@ -24,7 +24,7 @@ export function InscriptionForm() {
 
   if (sent) {
     return (
-      <div className="border border-moss/30 bg-white/80 p-8">
+      <div role="status" className="card border-l-4 border-l-green p-6 sm:p-8">
         <p className="font-display text-2xl font-semibold text-ink">
           Demande enregistrée
         </p>
@@ -37,10 +37,10 @@ export function InscriptionForm() {
   }
 
   return (
-    <form onSubmit={onSubmit} className="space-y-5 border border-[var(--line)] bg-white/70 p-6 sm:p-8">
+    <form onSubmit={onSubmit} className="card space-y-5 p-5 shadow-(--shadow-md) sm:p-7 lg:p-9">
       {fields.map((field) => (
         <label key={field.name} className="block">
-          <span className="text-sm font-medium text-ink">
+          <span className="form-label">
             {field.label}
             {field.required ? " *" : ""}
           </span>
@@ -48,21 +48,21 @@ export function InscriptionForm() {
             name={field.name}
             type={field.type}
             required={field.required}
-            className="mt-2 w-full border border-[var(--line)] bg-mist px-3 py-2.5 text-ink outline-none ring-moss focus:ring-2"
+            className="form-control"
           />
         </label>
       ))}
       <label className="block">
-        <span className="text-sm font-medium text-ink">Message</span>
+        <span className="form-label">Message</span>
         <textarea
           name="message"
           rows={4}
-          className="mt-2 w-full border border-[var(--line)] bg-mist px-3 py-2.5 text-ink outline-none ring-moss focus:ring-2"
+          className="form-control"
         />
       </label>
       <button
         type="submit"
-        className="inline-flex rounded-sm bg-navy px-5 py-3 text-sm font-bold uppercase tracking-[0.1em] text-white hover:bg-navy-mid"
+        className="btn btn-primary"
       >
         Envoyer ma demande
       </button>

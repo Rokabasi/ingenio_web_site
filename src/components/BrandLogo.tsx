@@ -12,14 +12,18 @@ type BrandLogoProps = {
 
 const sizeConfig = {
   header: {
-    plate: "px-2 py-1.5 sm:px-2.5 sm:py-2",
-    image: "h-8 w-auto max-w-[148px] sm:h-10 sm:max-w-[168px]",
+    plate: "px-1.5 py-1 sm:px-2 sm:py-1",
+    image: "h-11 w-auto sm:h-[3.25rem]",
   },
   footer: {
-    plate: "px-2.5 py-2 sm:px-3 sm:py-2.5",
-    image: "h-10 w-auto max-w-[180px] sm:h-12 sm:max-w-[200px]",
+    plate: "px-2 py-1.5 sm:px-2.5",
+    image: "h-14 w-auto sm:h-16",
   },
 } as const;
+
+/* Dimensions intrinsèques de /logo.png (452×247) — évite toute déformation. */
+const LOGO_WIDTH = 452;
+const LOGO_HEIGHT = 247;
 
 export function BrandLogo({
   href = "/",
@@ -32,19 +36,20 @@ export function BrandLogo({
   const plate =
     variant === "light"
       ? "bg-white shadow-[0_2px_10px_rgba(0,0,0,0.18)]"
-      : "bg-white border border-[var(--line)]";
+      : "bg-white border border-(--line)";
 
   const content = (
     <span
-      className={`inline-flex items-center rounded-sm ${config.plate} ${plate} ${className}`}
+      className={`inline-flex items-center rounded-(--radius) ${config.plate} ${plate} ${className}`}
     >
       <Image
         src="/logo.png"
         alt="Ingenio Consulting"
-        width={100}
-        height={72}
-        priority={priority}
-        className={`object-contain object-left ${config.image}`}
+        width={LOGO_WIDTH}
+        height={LOGO_HEIGHT}
+        preload={priority}
+        sizes="120px"
+        className={`object-contain ${config.image}`}
       />
     </span>
   );
@@ -53,7 +58,7 @@ export function BrandLogo({
   return (
     <Link
       href={href}
-      className="inline-flex shrink-0"
+      className="inline-flex shrink-0 rounded-(--radius)"
       aria-label="Ingenio Consulting — Accueil"
     >
       {content}

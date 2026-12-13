@@ -11,29 +11,37 @@ export const metadata: Metadata = {
   description: `Domaines d’expertise et projets réalisés — ${site.slogan}`,
 };
 
+/**
+ * Visuels par domaine. `portrait` = photo verticale (ratio 3:4) :
+ * cadrage paysage sur mobile/tablette (point focal sur les visages),
+ * cadre vertical sur desktop pour ne pas mutiler la photo.
+ */
 const domainImages: Record<
   string,
-  { src: string; imageClassName?: string }
+  { src: string; position: string; portrait?: boolean }
 > = {
   "btp-genie-civil": {
     src: "/images/hero-btp.jpg",
-    imageClassName: "object-[center_40%]",
+    position: "object-[center_40%]",
   },
   environnement: {
     src: "/images/env.jpeg",
-    imageClassName: "object-[center_45%]",
+    position: "object-[center_40%]",
+    portrait: true,
   },
   assainissement: {
     src: "/images/ass.jpeg",
-    imageClassName: "object-[center_50%]",
+    position: "object-[center_18%]",
+    portrait: true,
   },
   "sig-cartographie": {
     src: "/images/sig.jpeg",
-    imageClassName: "object-[center_40%]",
+    position: "object-[center_40%]",
   },
   "hse-qhse": {
     src: "/images/qhse.jpeg",
-    imageClassName: "object-[center_35%]",
+    position: "object-[center_45%]",
+    portrait: true,
   },
 };
 
@@ -66,53 +74,55 @@ const projects = [
     domain: "BTP & Génie civil",
     text: "Accompagnement technique de projets d’ouvrages, de bâtiments et d’aménagements.",
     image: "/images/hero-btp.jpg",
+    position: "object-[center_40%]",
   },
   {
     title: "Évaluations environnementales et sociales",
     domain: "Cabinet environnemental",
     text: "Réalisation d’EIES, EES, NIE et élaboration de PGES pour sécuriser les projets.",
     image: "/images/env.jpeg",
+    position: "object-[center_40%]",
   },
   {
     title: "Assainissement et solutions sanitaires",
     domain: "Assainissement",
     text: "Conception d’ouvrages, fosses biofiltres et gestion des boues de vidange.",
     image: "/images/ass.jpeg",
+    position: "object-[center_18%]",
   },
   {
     title: "Cartographie et analyse territoriale",
     domain: "SIG & Cartographie",
     text: "Production de données géospatiales au service de la planification et du suivi.",
     image: "/images/sig.jpeg",
+    position: "object-center",
   },
 ];
 
 function DomainMedia({
   src,
   alt,
-  imageClassName = "",
+  position,
+  portrait = false,
 }: {
   src: string;
   alt: string;
-  imageClassName?: string;
+  position: string;
+  portrait?: boolean;
 }) {
   return (
-    <figure className="min-w-0">
-      <div className="bg-white p-2 shadow-[0_18px_44px_rgba(21,36,71,0.12)] ring-1 ring-navy/12 sm:p-2.5">
-        <div className="relative overflow-hidden bg-navy ring-1 ring-navy/20">
-          <MediaFrame
-            src={src}
-            alt={alt}
-            imageClassName={imageClassName}
-            className="aspect-[4/3] w-full"
-          />
-          <span
-            className="pointer-events-none absolute inset-x-0 bottom-0 z-[1] h-[3px] bg-gradient-to-r from-crimson via-crimson/80 to-transparent"
-            aria-hidden
-          />
-        </div>
-      </div>
-    </figure>
+    <MediaFrame
+      src={src}
+      alt={alt}
+      className={
+        portrait
+          ? "aspect-[4/3] sm:aspect-[16/10] lg:aspect-[4/5] lg:max-h-[38rem]"
+          : "aspect-[4/3] sm:aspect-[16/10] lg:aspect-[4/3]"
+      }
+      imageClassName={position}
+      sizes="(max-width: 1024px) 100vw, 600px"
+      accent
+    />
   );
 }
 
@@ -129,15 +139,15 @@ function DomainContent({
   return (
     <div className="relative flex min-h-full min-w-0 flex-col justify-center pl-0 sm:pl-1">
       <div className="flex items-baseline gap-3">
-        <span className="font-display text-3xl font-bold tabular-nums text-navy/15 sm:text-4xl">
+        <span className="font-display text-3xl font-bold tabular-nums text-navy/20 sm:text-4xl">
           {number}
         </span>
-        <p className="text-[0.65rem] font-semibold uppercase tracking-[0.18em] text-green sm:text-xs">
+        <p className="eyebrow eyebrow--plain">
           {domain.eyebrow}
         </p>
       </div>
 
-      <h3 className="banner-title font-display mt-2 text-[1.45rem] font-bold text-ink sm:mt-3 sm:text-[2rem] sm:leading-tight">
+      <h3 className="section-title mt-2 sm:mt-3">
         {domain.shortTitle}
       </h3>
 
@@ -146,7 +156,7 @@ function DomainContent({
         aria-hidden
       />
 
-      <p className="mt-4 max-w-xl text-[0.95rem] font-medium leading-relaxed text-ink/90 sm:mt-5 sm:text-lg">
+      <p className="lead mt-4 max-w-xl font-medium text-ink/90 sm:mt-5">
         {domain.summary}
       </p>
       <p className="mt-3 max-w-xl text-sm leading-relaxed text-stone sm:text-[0.95rem]">
@@ -157,11 +167,11 @@ function DomainContent({
         <p className="text-[0.65rem] font-semibold uppercase tracking-[0.16em] text-crimson sm:text-xs">
           Prestations clés
         </p>
-        <ul className="mt-4 grid gap-2.5 sm:grid-cols-2 sm:gap-x-6 sm:gap-y-2.5">
+        <ul className="mt-4 grid gap-2 sm:grid-cols-2 sm:gap-2.5">
           {preview.items.map((item) => (
             <li
               key={item}
-              className="flex items-start gap-2.5 text-sm leading-snug text-ink"
+              className="flex items-start gap-2.5 rounded-(--radius) border border-(--line) bg-white/80 px-3.5 py-2.5 text-sm leading-snug text-ink"
             >
               <span
                 className="mt-1.5 h-1.5 w-1.5 shrink-0 bg-green"
@@ -194,32 +204,30 @@ export default function ExpertisePage() {
         ]}
       />
 
-      <section className="relative overflow-hidden border-b border-[var(--line)] bg-gradient-to-b from-white/80 to-mist">
+      <section className="relative overflow-hidden border-b border-(--line) bg-gradient-to-b from-white/80 to-mist">
         <div
           className="pointer-events-none absolute -right-24 top-0 h-64 w-64 rounded-full bg-navy/[0.04] blur-3xl"
           aria-hidden
         />
-        <div className="relative mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-green">
-            Nos domaines
-          </p>
-          <h2 className="banner-title font-display mt-3 max-w-2xl text-[1.4rem] font-bold text-ink sm:text-4xl">
+        <div className="section-shell section-pad relative">
+          <p className="eyebrow">Nos domaines</p>
+          <h2 className="section-title max-w-2xl">
             Une offre structurée par métier
           </h2>
-          <p className="mt-3 max-w-2xl text-base leading-relaxed text-ink/80 sm:mt-4 sm:text-lg">
+          <p className="lead mt-4 max-w-2xl">
             Cinq domaines complémentaires pour identifier rapidement l’expertise
             adaptée à votre projet.
           </p>
 
           <nav
             aria-label="Aller à un domaine"
-            className="mt-8 flex flex-wrap gap-x-1 gap-y-2 border-t border-[var(--line)] pt-6 sm:mt-10"
+            className="-mx-4 mt-8 flex gap-2 overflow-x-auto border-t border-(--line) px-4 pb-1 pt-6 [scrollbar-width:none] sm:mx-0 sm:mt-10 sm:flex-wrap sm:overflow-visible sm:px-0"
           >
             {visibleDomains.map((domain, index) => (
               <a
                 key={domain.slug}
                 href={`#${domain.slug}`}
-                className="group inline-flex items-center gap-2 px-2.5 py-1.5 text-sm text-stone transition hover:text-navy"
+                className="group inline-flex min-h-11 shrink-0 items-center gap-2 rounded-full border border-(--line) bg-white px-4 py-2 text-sm text-ink shadow-(--shadow-sm) transition-colors hover:border-navy/40 hover:text-navy"
               >
                 <span className="font-display text-xs font-bold tabular-nums text-navy/30 group-hover:text-crimson">
                   {String(index + 1).padStart(2, "0")}
@@ -235,6 +243,7 @@ export default function ExpertisePage() {
         const imageLeft = index % 2 === 0;
         const image = domainImages[domain.slug] ?? {
           src: "/images/entreprise.jpg",
+          position: "object-center",
         };
         const isLast = index === visibleDomains.length - 1;
 
@@ -246,17 +255,18 @@ export default function ExpertisePage() {
               imageLeft
                 ? "bg-white/70"
                 : "bg-gradient-to-br from-sand/70 via-mist to-sand/40"
-            } ${isLast ? "" : "border-b border-[var(--line)]"}`}
+            } ${isLast ? "" : "border-b border-(--line)"}`}
           >
-            <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
-              <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-14 xl:gap-20">
+            <div className="section-shell section-pad">
+              <div className="grid items-center gap-8 lg:grid-cols-2 lg:gap-14 xl:gap-20">
                 <div
                   className={`min-w-0 ${imageLeft ? "lg:order-1" : "lg:order-2"}`}
                 >
                   <DomainMedia
                     src={image.src}
                     alt={domain.shortTitle}
-                    imageClassName={image.imageClassName}
+                    position={image.position}
+                    portrait={image.portrait}
                   />
                 </div>
                 <div
@@ -270,14 +280,12 @@ export default function ExpertisePage() {
         );
       })}
 
-      <section className="border-y border-[var(--line)] bg-navy text-white">
-        <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
+      <section className="border-y border-(--line) bg-navy text-white">
+        <div className="section-shell section-pad">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-crimson-soft">
-                Réalisations
-              </p>
-              <h2 className="banner-title font-display mt-3 text-[1.4rem] font-bold text-white sm:text-4xl">
+              <p className="eyebrow eyebrow--light">Réalisations</p>
+              <h2 className="section-title text-white">
                 Projets réalisés
               </h2>
               <p className="mt-3 max-w-xl text-sm leading-relaxed text-white/70 sm:text-base">
@@ -293,19 +301,20 @@ export default function ExpertisePage() {
 
           <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
             {projects.map((project, index) => (
-              <article key={project.title} className="group flex flex-col">
-                <div className="relative overflow-hidden ring-1 ring-white/10">
-                  <MediaFrame
-                    src={project.image}
-                    alt={project.title}
-                    className="aspect-[4/3] w-full transition duration-700 group-hover:scale-[1.03]"
-                  />
-                  <span
-                    className="pointer-events-none absolute bottom-0 left-0 z-[1] h-0.5 w-12 bg-crimson"
-                    aria-hidden
-                  />
-                </div>
-                <div className="flex flex-1 flex-col pt-4">
+              <article
+                key={project.title}
+                className="group flex flex-col overflow-hidden rounded-(--radius) border border-white/10 bg-white/[0.04] transition-colors hover:border-white/25 hover:bg-white/[0.07]"
+              >
+                <MediaFrame
+                  src={project.image}
+                  alt={project.title}
+                  className="aspect-[4/3] rounded-none shadow-none"
+                  imageClassName={project.position}
+                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 300px"
+                  accent
+                  zoom
+                />
+                <div className="flex flex-1 flex-col p-5">
                   <p className="text-[0.65rem] font-semibold uppercase tracking-[0.16em] text-crimson-soft">
                     {String(index + 1).padStart(2, "0")} · {project.domain}
                   </p>

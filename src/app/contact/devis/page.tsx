@@ -50,7 +50,7 @@ export default function DevisPage() {
           {assurances.map((item) => (
             <li
               key={item.label}
-              className="border border-[var(--line)] bg-white/80 px-4 py-3.5 sm:px-5 sm:py-4"
+              className="card border-l-[3px] border-l-green px-4 py-3.5 sm:px-5 sm:py-4"
             >
               <p className="text-xs font-semibold uppercase tracking-[0.14em] text-green">
                 {item.label}
@@ -67,16 +67,14 @@ export default function DevisPage() {
 
           <aside className="min-w-0 space-y-8 lg:col-start-1 lg:row-start-1">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-green">
-                Comment ça marche
-              </p>
-              <h2 className="banner-title font-display mt-3 text-2xl font-bold text-ink sm:text-3xl">
+              <p className="eyebrow">Comment ça marche</p>
+              <h2 className="section-title">
                 Un devis simple et professionnel
               </h2>
               <ol className="mt-6 space-y-4 sm:mt-8 sm:space-y-5">
                 {steps.map((step, index) => (
                   <li key={step.title} className="flex gap-3 sm:gap-4">
-                    <span className="flex h-9 w-9 shrink-0 items-center justify-center bg-navy text-sm font-bold text-white">
+                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-navy font-display text-sm font-bold text-white">
                       {index + 1}
                     </span>
                     <div className="min-w-0">
@@ -90,7 +88,7 @@ export default function DevisPage() {
               </ol>
             </div>
 
-            <div className="border border-[var(--line)] bg-white/70 p-5 sm:p-6">
+            <div className="card p-5 sm:p-6">
               <p className="text-xs font-semibold uppercase tracking-[0.16em] text-green">
                 Autres contacts
               </p>
@@ -117,9 +115,9 @@ export default function DevisPage() {
               </ul>
               <Link
                 href="/contact"
-                className="mt-5 inline-flex text-sm font-semibold uppercase tracking-[0.1em] text-navy"
+                className="link-arrow mt-3"
               >
-                Page contact →
+                Page contact
               </Link>
             </div>
           </aside>

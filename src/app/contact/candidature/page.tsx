@@ -17,7 +17,7 @@ export default function CandidaturePage() {
           { label: "Candidature" },
         ]}
       />
-      <section className="section-pad section-shell max-w-2xl">
+      <section className="section-pad section-shell max-w-3xl">
         <ContactForm intent="candidature" />
       </section>
     </>

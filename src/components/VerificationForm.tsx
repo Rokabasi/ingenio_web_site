@@ -18,10 +18,10 @@ export function VerificationForm() {
   }
 
   return (
-    <div className="min-w-0 border border-[var(--line)] bg-white/70 p-5 sm:p-8">
+    <div className="card min-w-0 p-5 shadow-(--shadow-md) sm:p-8">
       <form onSubmit={onSubmit} className="space-y-4">
         <label className="block">
-          <span className="text-sm font-medium text-ink">
+          <span className="form-label">
             Code du certificat / QR
           </span>
           <input
@@ -33,13 +33,13 @@ export function VerificationForm() {
         </label>
         <button
           type="submit"
-          className="inline-flex w-full items-center justify-center rounded-sm bg-navy px-5 py-3.5 text-sm font-bold uppercase tracking-[0.1em] text-white hover:bg-navy-mid sm:w-auto sm:py-3"
+          className="btn btn-primary"
         >
           Vérifier
         </button>
       </form>
       {result ? (
-        <p className="mt-6 border-t border-[var(--line)] pt-5 text-sm leading-relaxed text-stone">
+        <p role="status" className="mt-6 border-t border-(--line) pt-5 text-sm leading-relaxed text-stone">
           {result}
         </p>
       ) : null}

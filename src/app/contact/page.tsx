@@ -23,12 +23,11 @@ export default function ContactPage() {
           <div className="min-w-0 lg:col-start-2 lg:row-start-1">
             <ContactForm intent="contact" />
           </div>
-          <aside className="min-w-0 space-y-6 lg:col-start-1 lg:row-start-1">
+          <aside className="min-w-0 space-y-6 lg:sticky lg:top-28 lg:col-start-1 lg:row-start-1">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-green">
-                Coordonnées
-              </p>
-              <ul className="mt-4 space-y-3 text-ink/85">
+              <p className="eyebrow">Coordonnées</p>
+              <h2 className="section-title">Parlons de votre projet</h2>
+              <ul className="mt-6 space-y-3 text-ink/85">
                 <li className="leading-relaxed">{site.address}</li>
                 <li>
                   <a
@@ -50,18 +49,18 @@ export default function ContactPage() {
                 </li>
               </ul>
             </div>
-            <div className="space-y-2 border-t border-[var(--line)] pt-6 text-sm">
+            <div className="flex flex-col items-start border-t border-(--line) pt-4">
               <Link
                 href="/contact/devis"
-                className="block font-semibold text-navy hover:text-navy-mid"
+                className="link-arrow"
               >
-                Demander un devis →
+                Demander un devis
               </Link>
               <Link
                 href="/contact/candidature"
-                className="block font-semibold text-navy hover:text-navy-mid"
+                className="link-arrow"
               >
-                Candidature →
+                Candidature
               </Link>
             </div>
           </aside>

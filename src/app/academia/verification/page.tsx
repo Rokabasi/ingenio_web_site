@@ -18,7 +18,7 @@ export default function Page() {
           { label: "Vérification QR" },
         ]}
       />
-      <section className="mx-auto max-w-xl px-4 py-16 sm:px-6 lg:px-8">
+      <section className="section-shell section-pad max-w-2xl">
         <VerificationForm />
       </section>
       <CtaBand

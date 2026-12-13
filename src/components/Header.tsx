@@ -101,8 +101,18 @@ export function Header() {
     function onKey(e: KeyboardEvent) {
       if (e.key === "Escape") setMobileOpen(false);
     }
+    // Passage en mode desktop (rotation tablette, redimensionnement) :
+    // fermer le menu pour ne pas laisser le scroll de la page verrouillé.
+    const desktop = window.matchMedia("(min-width: 1024px)");
+    function onDesktop(e: MediaQueryListEvent) {
+      if (e.matches) setMobileOpen(false);
+    }
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    desktop.addEventListener("change", onDesktop);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      desktop.removeEventListener("change", onDesktop);
+    };
   }, [mobileOpen]);
 
   return (
@@ -117,7 +127,7 @@ export function Header() {
           </div>
 
           <nav
-            className="hidden items-center gap-0.5 xl:flex"
+            className="hidden items-center gap-1 lg:flex"
             aria-label="Navigation principale"
           >
             {headerNav.map((item) => {
@@ -127,8 +137,9 @@ export function Header() {
                   key={item.href}
                   href={item.href}
                   onClick={goTop}
-                  className={`rounded-sm px-2.5 py-2 text-[0.78rem] font-semibold tracking-wide transition-colors ${
-                    active ? "bg-white/15" : "hover:bg-white/15"
+                  aria-current={active ? "page" : undefined}
+                  className={`relative rounded-(--radius) px-3 py-2 text-[0.8125rem] font-semibold tracking-wide transition-colors after:absolute after:inset-x-3 after:-bottom-0.5 after:h-0.5 after:origin-left after:bg-crimson-soft after:transition-transform after:duration-300 ${
+                    active ? "after:scale-x-100" : "after:scale-x-0 hover:bg-white/10 hover:after:scale-x-100"
                   }`}
                 >
                   {item.label}
@@ -141,14 +152,14 @@ export function Header() {
             <Link
               href="/contact/devis"
               onClick={goTop}
-              className="header-cta hidden rounded-sm px-3 py-2.5 text-[0.7rem] font-bold uppercase tracking-[0.08em] md:inline-flex"
+              className="header-cta hidden min-h-10 items-center rounded-(--radius) px-4 py-2.5 text-[0.72rem] transition-colors font-bold uppercase tracking-[0.08em] md:inline-flex"
             >
               <span className="lg:hidden">Devis</span>
               <span className="hidden lg:inline">Demander un devis</span>
             </Link>
             <button
               type="button"
-              className="inline-flex h-10 w-10 items-center justify-center rounded-sm border border-white/40 bg-white/10 transition-colors hover:bg-white/15 sm:h-11 sm:w-11 xl:hidden"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-(--radius) border border-white/40 bg-white/10 transition-colors hover:bg-white/15 sm:h-11 sm:w-11 lg:hidden"
               aria-expanded={mobileOpen}
               aria-controls={menuId}
               aria-label={mobileOpen ? "Fermer le menu" : "Ouvrir le menu"}
@@ -168,7 +179,7 @@ export function Header() {
         </div>
 
         <div
-          className={`mobile-nav-backdrop xl:hidden ${mobileOpen ? "is-open" : ""}`}
+          className={`mobile-nav-backdrop lg:hidden ${mobileOpen ? "is-open" : ""}`}
           aria-hidden={!mobileOpen}
         >
           <button
@@ -182,7 +193,7 @@ export function Header() {
 
         <div
           id={menuId}
-          className={`mobile-nav-drawer xl:hidden ${mobileOpen ? "is-open" : ""}`}
+          className={`mobile-nav-drawer lg:hidden ${mobileOpen ? "is-open" : ""}`}
           aria-hidden={!mobileOpen}
         >
           <div className="mobile-nav-drawer__clip">
@@ -204,8 +215,8 @@ export function Header() {
                       "--nav-i": index,
                     } as CSSProperties
                   }
-                  className={`mobile-nav-link block border-b border-white/15 px-1 py-3.5 text-[0.95rem] font-semibold ${
-                    isActive(pathname, item.href) ? "bg-white/10" : ""
+                  className={`mobile-nav-link block border-b border-white/10 px-3 py-4 text-[0.95rem] font-semibold ${
+                    isActive(pathname, item.href) ? "border-l-2 border-l-crimson-soft bg-white/10" : ""
                   }`}
                 >
                   {item.label}
@@ -223,7 +234,7 @@ export function Header() {
                     "--nav-i": headerNav.length,
                   } as CSSProperties
                 }
-                className="header-cta mobile-nav-link my-4 inline-flex w-full items-center justify-center rounded-sm px-4 py-3.5 text-sm font-bold uppercase tracking-[0.08em]"
+                className="header-cta mobile-nav-link my-5 inline-flex min-h-12 w-full items-center justify-center rounded-(--radius) px-4 py-3.5 text-sm font-bold uppercase tracking-[0.08em]"
               >
                 Demander un devis
               </Link>

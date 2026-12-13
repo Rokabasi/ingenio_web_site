@@ -18,7 +18,7 @@ export default function Page() {
           { label: "Inscription" },
         ]}
       />
-      <section className="mx-auto max-w-2xl px-4 py-16 sm:px-6 lg:px-8">
+      <section className="section-shell section-pad max-w-3xl">
         <InscriptionForm />
       </section>
       <CtaBand secondaryHref="/academia/calendrier" secondaryLabel="Calendrier" />

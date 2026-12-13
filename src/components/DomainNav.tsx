@@ -11,7 +11,7 @@ export function DomainNav({
   if (!domain.services.length) return null;
 
   return (
-    <aside className="rounded-md border border-[var(--line)] bg-white/60 p-5 backdrop-blur-sm">
+    <aside className="card p-5 lg:sticky lg:top-28">
           <p className="text-xs font-semibold uppercase tracking-[0.16em] text-green">
             Dans ce domaine
           </p>
@@ -19,9 +19,9 @@ export function DomainNav({
             <li>
               <Link
                 href={`/domaines/${domain.slug}`}
-                className={`block rounded-sm px-2 py-2 text-sm transition ${
+                className={`block rounded-(--radius) px-3 py-2.5 text-sm transition-colors ${
                   !currentSlug
-                    ? "bg-navy text-white"
+                    ? "bg-navy font-semibold text-white"
                     : "text-ink/80 hover:bg-sand"
                 }`}
               >
@@ -32,9 +32,9 @@ export function DomainNav({
               <li key={service.slug}>
                 <Link
                   href={`/domaines/${domain.slug}/${service.slug}`}
-                  className={`block rounded-sm px-2 py-2 text-sm transition ${
+                  className={`block rounded-(--radius) px-3 py-2.5 text-sm transition-colors ${
                     currentSlug === service.slug
-                      ? "bg-navy text-white"
+                      ? "bg-navy font-semibold text-white"
                       : "text-ink/80 hover:bg-sand"
                   }`}
                 >

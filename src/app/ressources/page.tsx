@@ -40,18 +40,19 @@ export default function RessourcesPage() {
           { label: "Ressources" },
         ]}
       />
-      <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-        <div className="grid gap-4 sm:grid-cols-2">
+      <section className="section-shell section-pad">
+        <div className="grid gap-4 sm:grid-cols-2 sm:gap-5">
           {resources.map((resource) => (
             <Link
               key={resource.href}
               href={resource.href}
-              className="border border-[var(--line)] bg-white/60 p-6 transition hover:border-moss/40 hover:bg-white"
+              className="card card-hover group flex flex-col p-6 sm:p-7"
             >
-              <h2 className="font-display text-xl font-semibold text-ink">
+              <h2 className="card-title transition-colors group-hover:text-navy-mid">
                 {resource.title}
               </h2>
-              <p className="mt-2 text-sm text-stone">{resource.text}</p>
+              <p className="mt-2 flex-1 text-sm leading-relaxed text-stone">{resource.text}</p>
+              <span className="link-arrow mt-4 min-h-0 text-xs group-hover:text-crimson">Accéder</span>
             </Link>
           ))}
         </div>

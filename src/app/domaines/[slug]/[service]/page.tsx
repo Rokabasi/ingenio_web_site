@@ -55,7 +55,7 @@ export default async function DomainServicePage({ params }: Props) {
           { label: service.title },
         ]}
       />
-      <section className="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:px-6 lg:grid-cols-[1fr_280px] lg:px-8">
+      <section className="section-shell section-pad grid items-start gap-10 lg:grid-cols-[minmax(0,1fr)_300px] lg:gap-16">
         <ContentProse>
           {body.map((paragraph) => (
             <p key={paragraph.slice(0, 48)}>{paragraph}</p>

@@ -16,12 +16,13 @@ export default function ActualitesPage() {
           { label: "Actualités" },
         ]}
       />
-      <section className="mx-auto max-w-3xl px-4 py-16 sm:px-6 lg:px-8">
-        <div className="border border-dashed border-forest/25 bg-white/50 p-8 text-center">
-          <p className="font-display text-xl font-semibold text-ink">
+      <section className="section-shell section-pad max-w-3xl">
+        <div className="card border-dashed px-6 py-12 text-center sm:px-10 sm:py-16">
+          <span className="accent-bar mx-auto" aria-hidden />
+          <p className="font-display mt-6 text-xl font-semibold text-ink sm:text-2xl">
             Bientôt disponible
           </p>
-          <p className="mt-3 text-stone">
+          <p className="mx-auto mt-3 max-w-md leading-relaxed text-stone">
             Les actualités d’Ingenio Consulting seront publiées ici au fur et à
             mesure des missions, événements et annonces.
           </p>

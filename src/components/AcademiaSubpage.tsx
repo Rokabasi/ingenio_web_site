@@ -23,7 +23,7 @@ export function AcademiaSubpage({
           { label: title },
         ]}
       />
-      <section className="mx-auto max-w-3xl px-4 py-16 sm:px-6 lg:px-8">
+      <section className="section-shell section-pad">
         <ContentProse>
           {paragraphs.map((p) => (
             <p key={p.slice(0, 48)}>{p}</p>

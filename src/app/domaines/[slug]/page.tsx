@@ -3,7 +3,6 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CtaBand } from "@/components/CtaBand";
 import { ContentProse, ServiceList } from "@/components/Content";
-import { DomainNav } from "@/components/DomainNav";
 import { PageHero } from "@/components/PageHero";
 import { domains, getDomain } from "@/data/domains";
 
@@ -43,39 +42,37 @@ export default async function DomainPage({ params }: Props) {
         ]}
       />
       <section className="section-pad section-shell">
-        <div className="grid min-w-0 gap-10 lg:grid-cols-[1fr_280px] lg:items-start lg:gap-14">
-          <div className="min-w-0">
+        <div className="min-w-0 max-w-4xl">
           <ContentProse>
             {domain.description.map((paragraph) => (
               <p key={paragraph.slice(0, 40)}>{paragraph}</p>
             ))}
           </ContentProse>
 
-          <h2 className="font-display mt-12 text-2xl font-bold text-ink">
-            Nos interventions
-          </h2>
+          <p className="eyebrow mt-12 sm:mt-14">Interventions</p>
+          <h2 className="section-title">Nos interventions</h2>
           <ServiceList items={domain.highlights} />
 
           {domain.services.length > 0 ? (
-            <div className="mt-14">
-              <h2 className="font-display text-2xl font-bold text-ink">
-                Prestations
-              </h2>
-              <div className="mt-6 divide-y divide-[var(--line)] border-y border-[var(--line)]">
+            <div className="mt-12 sm:mt-14">
+              <p className="eyebrow">Offre</p>
+              <h2 className="section-title">Prestations</h2>
+              <div className="mt-6 grid gap-4 sm:grid-cols-2">
                 {domain.services.map((service) => (
                   <Link
                     key={service.slug}
                     href={`/domaines/${domain.slug}/${service.slug}`}
-                    className="group flex flex-col gap-2 py-5 sm:flex-row sm:items-center sm:justify-between"
+                    className="card card-hover group flex flex-col p-5 sm:p-6"
                   >
-                    <div>
-                      <h3 className="font-display text-xl font-semibold text-ink group-hover:text-leaf">
+                    <div className="flex-1">
+                      <h3 className="card-title transition-colors group-hover:text-navy-mid">
                         {service.title}
                       </h3>
-                      <p className="mt-1 text-sm text-stone">{service.summary}</p>
+                      <p className="mt-2 text-sm leading-relaxed text-stone">{service.summary}</p>
                     </div>
-                    <span className="text-xs font-semibold uppercase tracking-[0.12em] text-forest">
-                      Voir →
+                    <span className="mt-4 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.14em] text-navy transition-colors group-hover:text-crimson">
+                      Voir la prestation
+                      <span className="transition-transform group-hover:translate-x-1" aria-hidden>→</span>
                     </span>
                   </Link>
                 ))}
@@ -83,10 +80,6 @@ export default async function DomainPage({ params }: Props) {
             </div>
           ) : null}
           </div>
-          {/* <div className="min-w-0">
-            <DomainNav domain={domain} />
-          </div> */}
-        </div>
       </section>
       <CtaBand />
     </>

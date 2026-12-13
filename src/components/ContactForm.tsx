@@ -24,7 +24,7 @@ export function ContactForm({ intent = "contact" }: ContactFormProps) {
 
   if (sent) {
     return (
-      <div className="border border-green/30 bg-white p-6 sm:p-8">
+      <div role="status" className="card border-l-4 border-l-green p-6 sm:p-8">
         <p className="banner-title font-display text-2xl font-semibold text-ink">
           {intent === "devis" ? "Demande enregistrée" : "Message envoyé"}
         </p>
@@ -40,7 +40,7 @@ export function ContactForm({ intent = "contact" }: ContactFormProps) {
   return (
     <form
       onSubmit={onSubmit}
-      className="space-y-5 border border-[var(--line)] bg-white p-5 shadow-[0_10px_40px_rgba(21,36,71,0.06)] sm:p-7 lg:p-8"
+      className="card space-y-5 p-5 shadow-(--shadow-md) sm:p-7 lg:p-9"
     >
       <div>
         <p className="font-display text-xl font-semibold text-ink sm:text-2xl">
@@ -56,13 +56,13 @@ export function ContactForm({ intent = "contact" }: ContactFormProps) {
       <input type="hidden" name="intent" value={intent} />
 
       <label className="block">
-        <span className="text-sm font-medium text-ink">Nom complet *</span>
+        <span className="form-label">Nom complet *</span>
         <input name="nom" required autoComplete="name" className={fieldClass} />
       </label>
 
       {intent === "devis" ? (
         <label className="block">
-          <span className="text-sm font-medium text-ink">
+          <span className="form-label">
             Organisation / entreprise
           </span>
           <input name="organisation" autoComplete="organization" className={fieldClass} />
@@ -71,7 +71,7 @@ export function ContactForm({ intent = "contact" }: ContactFormProps) {
 
       <div className="grid min-w-0 gap-5 sm:grid-cols-2">
         <label className="block min-w-0">
-          <span className="text-sm font-medium text-ink">Email *</span>
+          <span className="form-label">Email *</span>
           <input
             name="email"
             type="email"
@@ -82,7 +82,9 @@ export function ContactForm({ intent = "contact" }: ContactFormProps) {
           />
         </label>
         <label className="block min-w-0">
-          <span className="text-sm font-medium text-ink">Téléphone *</span>
+          <span className="form-label">
+            Téléphone{intent === "devis" ? " *" : ""}
+          </span>
           <input
             name="telephone"
             type="tel"
@@ -98,7 +100,7 @@ export function ContactForm({ intent = "contact" }: ContactFormProps) {
         <>
           <div className="grid min-w-0 gap-5 sm:grid-cols-2">
             <label className="block min-w-0">
-              <span className="text-sm font-medium text-ink">
+              <span className="form-label">
                 Domaine concerné *
               </span>
               <select
@@ -122,7 +124,7 @@ export function ContactForm({ intent = "contact" }: ContactFormProps) {
               </select>
             </label>
             <label className="block min-w-0">
-              <span className="text-sm font-medium text-ink">Localisation</span>
+              <span className="form-label">Localisation</span>
               <input
                 name="localisation"
                 placeholder="Ville / province"
@@ -131,7 +133,7 @@ export function ContactForm({ intent = "contact" }: ContactFormProps) {
             </label>
           </div>
           <label className="block">
-            <span className="text-sm font-medium text-ink">
+            <span className="form-label">
               Type de prestation
             </span>
             <select name="prestation" className={fieldClass} defaultValue="">
@@ -152,13 +154,13 @@ export function ContactForm({ intent = "contact" }: ContactFormProps) {
 
       {intent === "candidature" ? (
         <label className="block">
-          <span className="text-sm font-medium text-ink">Profil / métier</span>
+          <span className="form-label">Profil / métier</span>
           <input name="profil" className={fieldClass} />
         </label>
       ) : null}
 
       <label className="block">
-        <span className="text-sm font-medium text-ink">
+        <span className="form-label">
           {intent === "devis" ? "Description du projet *" : "Message *"}
         </span>
         <textarea
@@ -176,7 +178,7 @@ export function ContactForm({ intent = "contact" }: ContactFormProps) {
 
       <button
         type="submit"
-        className="inline-flex w-full items-center justify-center rounded-sm bg-navy px-5 py-3.5 text-sm font-bold uppercase tracking-[0.1em] text-white hover:bg-navy-mid sm:w-auto"
+        className="btn btn-primary"
       >
         {intent === "devis" ? "Envoyer ma demande" : "Envoyer"}
       </button>
