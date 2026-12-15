@@ -1,8 +1,8 @@
 "use client";
 
-import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { useEffect, useLayoutEffect, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { INTRO_EXIT_MS, INTRO_KEY, INTRO_MS, SiteIntro } from "./SiteIntro";
 
 const REVEAL_SELECTOR = "main > section, main > article";
 
@@ -108,6 +108,7 @@ export function SmoothMotion({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const [ready, setReady] = useState(false);
   const [exit, setExit] = useState(false);
+  const leavingRef = useRef(false);
 
   useEffect(() => {
     if ("scrollRestoration" in history) {
@@ -120,30 +121,59 @@ export function SmoothMotion({ children }: { children: React.ReactNode }) {
     scrollToTop();
   }, [pathname]);
 
+  const leave = useCallback(() => {
+    if (leavingRef.current) return;
+    leavingRef.current = true;
+    try {
+      sessionStorage.setItem(INTRO_KEY, "1");
+    } catch {
+      /* stockage indisponible */
+    }
+    setExit(true);
+    window.setTimeout(() => setReady(true), INTRO_EXIT_MS);
+  }, []);
+
   useEffect(() => {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduce) {
-      setReady(true);
-      setExit(true);
-      return;
+    let seen = false;
+    try {
+      seen = sessionStorage.getItem(INTRO_KEY) === "1";
+    } catch {
+      /* stockage indisponible : on joue l'intro */
     }
 
-    const start = performance.now();
-    const minMs = 550;
-
-    const finish = () => {
-      const wait = Math.max(0, minMs - (performance.now() - start));
-      window.setTimeout(() => {
+    if (reduce || seen) {
+      // Déjà masquée en CSS (data-intro="skip" / reduced-motion) : on démonte.
+      leavingRef.current = true;
+      const frame = requestAnimationFrame(() => {
         setExit(true);
-        window.setTimeout(() => setReady(true), 420);
-      }, wait);
+        setReady(true);
+      });
+      return () => cancelAnimationFrame(frame);
+    }
+
+    // Les animations CSS démarrent au premier rendu (avant hydratation) :
+    // on se cale sur le début de navigation, pas sur le montage React.
+    let timer: number | undefined;
+    const finish = () => {
+      const remaining = Math.max(0, INTRO_MS - performance.now());
+      timer = window.setTimeout(leave, remaining);
     };
+
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") leave();
+    };
+    window.addEventListener("keydown", onKey);
 
     if (document.readyState === "complete") finish();
     else window.addEventListener("load", finish, { once: true });
 
-    return () => window.removeEventListener("load", finish);
-  }, []);
+    return () => {
+      window.clearTimeout(timer);
+      window.removeEventListener("load", finish);
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [leave]);
 
   useLayoutEffect(() => {
     if (!ready) return;
@@ -154,25 +184,7 @@ export function SmoothMotion({ children }: { children: React.ReactNode }) {
 
   return (
     <>
-      {!ready ? (
-        <div
-          className={`site-loader ${exit ? "is-leaving" : ""}`}
-          aria-hidden={exit}
-          aria-label="Chargement"
-        >
-          <div className="site-loader__inner">
-            <Image
-              src="/logo.png"
-              alt=""
-              width={200}
-              height={64}
-              priority
-              className="site-loader__logo"
-            />
-            <div className="site-loader__bar" />
-          </div>
-        </div>
-      ) : null}
+      {!ready ? <SiteIntro leaving={exit} onSkip={leave} /> : null}
       <div
         className={`site-frame w-full max-w-full overflow-x-clip ${ready ? "is-ready" : "is-pending"}`}
       >
